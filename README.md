@@ -288,6 +288,25 @@ java -jar target/recipe-agent-0.1.0-jar-with-dependencies.jar -input sample-data
 type my-commands.txt | java -jar target/recipe-agent-0.1.0-jar-with-dependencies.jar -stdin -commands
 ```
 
+## Kuma evaluation session
+
+Build from the repository root with `mvn clean package`. Copy
+`target/recipe-agent-0.1.0-jar-with-dependencies.jar` to `kuma-eval/my-agent.jar`.
+From `kuma-eval/`, build the runner image with `docker build -t java-agent-eval:course .`.
+The JAR includes the setup script and accepts `java -jar my-agent.jar --eval-session`.
+
+Each Case uses a fresh, seeded data directory. Evaluation reads model configuration
+from the process environment and overrides `DATA_DIR` with the temporary directory.
+Pass `LLM_API_KEY` at runtime and optionally set `LLM_MODEL`. For live preflight,
+pass both variables through to Docker if selecting a faster model. Check the selected
+model against the runner's 120-second per-input deadline. The calculator mock applies
+only to the bundled calculator.
+
+The session reads UTF-8 JSON lines with `id`, `input`, and `otlp`. It writes one
+compact JSON reply per input to stdout and logs diagnostics to stderr. Trace export
+is currently unconfirmed. See [the Kuma runner guide](kuma-eval/READ-ME-FIRST.txt)
+for preflight and official evaluation commands.
+
 ## Sample data and example usage
 
 `sample-data/` has safe, made-up data (see `sample-data/README.md`): CLI command files and three

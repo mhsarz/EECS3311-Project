@@ -27,6 +27,18 @@ public final class Main {
     }
 
     public static void main(String[] args) {
+        if (args.length > 0 && args[0].equals("--eval-session")) {
+            if (args.length != 1) {
+                System.err.println("Usage: java -jar my-agent.jar --eval-session");
+                System.exit(2);
+                return;
+            }
+            int code = EvalSession.launch(System.in, System.out, System.err);
+            if (code != 0) {
+                System.exit(code);
+            }
+            return;
+        }
         AppConfig config = AppConfig.load();
         // Standalone agent mode: java -jar ... -LLMAPI claude -input task.txt (also after "cli")
         boolean cliFirst = args.length > 1 && args[0].equalsIgnoreCase("cli");
