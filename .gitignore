@@ -36,3 +36,8 @@ desktop.ini
 
 # Logs
 *.log
+
+# KUMA evaluation (Stage 3): built JAR, local results and the strategy catalog
+kuma-eval/my-agent.jar
+kuma-eval/results/
+kuma-eval/catalog.json
