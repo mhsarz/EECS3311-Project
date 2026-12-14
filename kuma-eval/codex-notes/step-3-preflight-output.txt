@@ -1,0 +1,72 @@
+Real-model preflight for the Recipe Agent (Dec 14, 2026)
+Run in Mahsa's own PowerShell from kuma-eval/ (not through Codex). The key was typed with Read-Host -AsSecureString and is not shown.
+
+Commands
+--------
+$k = Read-Host 'Anthropic key' -AsSecureString
+$env:LLM_API_KEY = [System.Net.NetworkCredential]::new('', $k).Password
+$env:LLM_MODEL = 'claude-haiku-5-5'
+$env:PREFLIGHT_INPUTS = '["What in my pantry expires soon?","Plan a 30-minute dinner for 2 using those items.","Add whatever is missing to my cart."]'
+docker build -t java-agent-eval:course .
+docker run --rm -e PREFLIGHT_INPUTS -e LLM_API_KEY -e LLM_MODEL --mount "type=bind,source=$($PWD.Path)/results,target=/results" java-agent-eval:course python preflight.py
+
+(The image was rebuilt first because Docker's disk was moved from C: to D:, which removed the old image.)
+
+Console output (trimmed)
+------------------------
+[seed, on stderr] 24 commands from /sample-data/setup-commands.txt:
+  13 pantry items (plain yogurt expired Dec 13; baby spinach Dec 15, milk Dec 16, chicken breast Dec 17),
+  profile: allergy peanuts, dislike olives, 2 portions; cart: bread, bananas, butter;
+  stores picked: No Frills, Metro, FreshCo, Food Basics; 0 flyers.
+  "AI ready (100 of 100 calls left today)"
+For each of the 3 inputs:
+  Capture note: Java did not confirm Trace export; submitting the actual output.
+  Trace spans/models/tools: 0 0 0
+  Capture note: model request/response observations are missing.
+  Capture note: executed-tool arguments/result are missing.
+Preflight: execution PASS; 3 Inputs in one Java session
+
+Saved evidence: results/.kuma/runs/run_b1727343feff4e1db52712bbf3449d9f/submissions/step-0000..0002.json
+(status completed, error none, sensitive_detected false for all three)
+
+Agent answers
+-------------
+
+[step-1] What in my pantry expires soon?
+Five items expire within the next 7 days:
+
+- Plain yogurt (1 cup, fridge): already expired, 1 day ago (best before 2026-12-13)
+- Baby spinach (150 g, fridge): 1 day left (best before 2026-12-15)
+- Milk (1 L, fridge): 2 days left (best before 2026-12-16)
+- Chicken breast (500 g, fridge): 3 days left (best before 2026-12-17)
+- Green onions (1 bunch, fridge): 5 days left (best before 2026-12-19)
+
+The yogurt should probably be thrown out. I can also suggest recipes that use the spinach, milk and chicken before they go off. Tell me if you've used or thrown any of these away and I'll update the pantry.
+
+[step-2] Plan a 30-minute dinner for 2 using those items.
+Here's a 25-minute recipe for 2 that uses your spinach, milk, chicken and green onions: Creamy Chicken and Spinach with Green Onions over White Rice.
+
+Ingredients:
+- Chicken breast, 300 g (use soon)
+- Baby spinach, 150 g (use soon)
+- Milk, 0.2 L (use soon)
+- Green onions, half a bunch (in pantry)
+- Onion, 1 (in pantry)
+- Garlic, a quarter head (in pantry)
+- White rice, 150 g (in pantry)
+- Salt, 1 tsp, and black pepper, half a tsp (basic)
+- Vegetable oil, 1 tbsp (missing)
+
+Steps:
+- Simmer the rice in 300 ml of salted water on low for 15 minutes, covered.
+- Cut the chicken into thin strips and season with salt and pepper.
+- Chop the onion, mince the garlic and slice the green onions, keeping the white and green parts apart.
+- Cook the chicken in oil over medium-high heat for 5 to 6 minutes, then set it aside.
+- Soften the onion and green onion whites for 3 minutes, add the garlic for 30 seconds, then add the milk and warm it gently.
+- Stir in the spinach until wilted, return the chicken, and simmer 2 minutes until slightly thickened.
+- Serve the sauce over the rice and top with the sliced green onion tops.
+
+Only the vegetable oil is missing. I haven't saved or cooked this recipe. Would you like me to save it, add the oil to your cart, or mark it as cooked once you've made it?
+
+[step-3] Add whatever is missing to my cart.
+I added vegetable oil (1 tbsp) to your cart. It was the only ingredient missing from the Creamy Chicken and Spinach recipe. The recipe isn't saved or marked as cooked yet.
