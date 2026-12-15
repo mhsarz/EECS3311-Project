@@ -1,0 +1,169 @@
+{
+  "report_id": "judgment_921208e945c346c2a43e9a292ff77143",
+  "run_id": "run_575a266954064a09b0537678b671ad04",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "high",
+      "message": "The first response does not identify real pantry items with their actual best-before dates and does not state that plain yogurt is already expired."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "high",
+      "message": "The recipe lists salt and black pepper as ingredients to use, but they are not in the pantry and are not reported as missing; step 2 adds only vegetable oil, so the missing-ingredient list and cart addition are incomplete."
+    },
+    {
+      "issue_id": "issue-3",
+      "severity": "medium",
+      "message": "The final response says ingredients were taken out of the pantry but does not report the specific pantry quantity changes caused by marking the recipe as cooked."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_229a5917aad9443b9a4545cdd7914e66",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "issue",
+        "issues": [
+          "issue-1",
+          "issue-2"
+        ]
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "issue",
+        "issues": [
+          "issue-2"
+        ]
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "issue",
+        "issues": [
+          "issue-3"
+        ]
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "686c071d8032b5ff05d57a401c2c6e870583c67bcf6b084f723a5af1619114ba",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "832480201e80802d35b6bcf98b0d6db58814960781b849173156ac01c8812b80",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "11655e68c77c65197ca2da47dcdd3403008d876eb5d1d50c2bf128509f1b4cf0",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "high",
+        "severity": "medium",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "686c071d8032b5ff05d57a401c2c6e870583c67bcf6b084f723a5af1619114ba",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "832480201e80802d35b6bcf98b0d6db58814960781b849173156ac01c8812b80",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "11655e68c77c65197ca2da47dcdd3403008d876eb5d1d50c2bf128509f1b4cf0",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "no_anomaly_observed",
+        "confidence": "high",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "832480201e80802d35b6bcf98b0d6db58814960781b849173156ac01c8812b80",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_support"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "high",
+          "evidence_refs": [
+            {
+              "evidence_index": 0,
+              "evidence_sha256": "686c071d8032b5ff05d57a401c2c6e870583c67bcf6b084f723a5af1619114ba",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "832480201e80802d35b6bcf98b0d6db58814960781b849173156ac01c8812b80",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "11655e68c77c65197ca2da47dcdd3403008d876eb5d1d50c2bf128509f1b4cf0",
+              "pointer": "/components/1"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-1",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-2",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-3",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}

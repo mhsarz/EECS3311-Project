@@ -1,0 +1,104 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Five items expire within the next 7 days, and one of them has already expired:\n\n- Plain yogurt: 1 cup, fridge, best before 2026-12-14 (expired 1 day ago)\n- Baby spinach: 150 g, fridge, best before 2026-12-16 (1 day left)\n- Milk: 1 L, fridge, best before 2026-12-17 (2 days left)\n- Chicken breast: 500 g, fridge, best before 2026-12-18 (3 days left)\n- Green onions: 1 bunch, fridge, best before 2026-12-20 (5 days left)\n\nIf you've used or thrown out the yogurt, I can remove it from the pantry.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_43d90f5fcbe942388ed7cbdb9821a504",
+      "case_id": "case_0904b82f7d684f209c1658f59af0789a",
+      "input_id": "step-1",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_43d90f5fcbe942388ed7cbdb9821a504",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-e82e50177e5aa4698a2d81dde7e4acb2",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "420496bed818d028713a14eb17a2e44c476f10a83de93f73e0f8453152257561",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "5ab336e7e23a5452354297bbadadfc7bc7596e90366615a054a58cb5de5d512c"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

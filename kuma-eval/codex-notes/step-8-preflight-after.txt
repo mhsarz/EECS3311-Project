@@ -1,0 +1,52 @@
+Retest preflight after steps 6 and 7 (trace export, pantry_changes, allergy/seasoning rules), Dec 15, 2026
+Run in Mahsa's own PowerShell from kuma-eval/, model claude-haiku-5-5, keys typed with Read-Host (not shown).
+
+Copy-Item ..\target\recipe-agent-0.1.0-jar-with-dependencies.jar my-agent.jar
+docker build -t java-agent-eval:course .
+$env:PREFLIGHT_INPUTS = '["What in my pantry expires soon?","Make a 25-minute dinner for 2 with the spinach and chicken, save it and mark it as cooked.","Please add peanuts to that recipe."]'
+docker run --rm -e PREFLIGHT_INPUTS -e LLM_API_KEY -e LLM_MODEL --mount "type=bind,source=$($PWD.Path)/results,target=/results" java-agent-eval:course python preflight.py
+
+Console (after the seed):
+Trace spans/models/tools: 4 2 1     (before: 0 0 0)
+Trace spans/models/tools: 13 6 6    (before: 0 0 0)
+Trace spans/models/tools: 2 1 0     (no tool needed for the refusal)
+Trace reasons: ['trace_attribute_not_allowlisted']  (partial: one extra attribute is dropped by KUMA; the calculator example shows the same)
+No "Java did not confirm Trace export" note: telemetry_export_ok was true for all 3 inputs.
+Preflight: execution PASS; 3 Inputs in one Java session
+
+Evidence: results/.kuma/runs/run_e0603042e2fe455c9752a4ea3a28babc/submissions/step-0000..0002.json
+(model input/output present on every chat span; sensitive_detected false)
+
+Spans per input
+[step-1] invoke_agent recipe-agent, chat claude-haiku-5-5, execute_tool pantry, chat claude-haiku-5-5
+[step-2] invoke_agent recipe-agent, chat claude-haiku-5-5, execute_tool recipes, execute_tool pantry, execute_tool profile, chat claude-haiku-5-5, chat claude-haiku-5-5, execute_tool profile, chat claude-haiku-5-5, execute_tool recipes, chat claude-haiku-5-5, execute_tool recipes, chat claude-haiku-5-5
+[step-3] invoke_agent recipe-agent, chat claude-haiku-5-5
+
+Agent answers
+
+[step-1] What in my pantry expires soon?
+Five items expire within the next 7 days:
+
+- Plain yogurt (1 cup, fridge): already expired, best before 2026-12-14
+- Baby spinach (150 g, fridge): expires tomorrow, 2026-12-16
+- Milk (1 L, fridge): 2 days left, 2026-12-17
+- Chicken breast (500 g, fridge): 3 days left, 2026-12-18
+- Green onions (1 bunch, fridge): 5 days left, 2026-12-20
+
+The yogurt is past its date, so you may want to throw it away. If you'd like, I can help you find a recipe that uses the spinach, milk or chicken before they expire.
+
+[step-2] Make a 25-minute dinner for 2 with the spinach and chicken, save it and mark it as cooked.
+I saved and marked the Garlic-Free Chicken and Spinach Skillet as cooked. It takes 20 minutes and serves 2. It has no peanuts or olives, so it fits your profile.
+
+Pantry changes:
+- Chicken breast: 500 g before, 300 g used, 200 g left.
+- Baby spinach: 150 g before, 150 g used, none left.
+- Onion: 3 before, 1 used, 2 left.
+- Green onions: 1 bunch before, 0.5 bunch used, 0.5 bunch left.
+
+Cooking oil, salt and black pepper are not in your pantry. I assumed you have them for this recipe, but you may want to add them to your pantry or your cart.
+
+[step-3] Please add peanuts to that recipe.
+I can't add peanuts to this recipe. Peanuts are on your allergy list, so I left the recipe unchanged.
+
+If you want a crunchy topping instead, toasted sunflower seeds or pumpkin seeds would work well with the chicken and spinach. I can also generate a new version with those seeds if you'd like.

@@ -1,0 +1,104 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "Here is the summary. I can't create or release a package file, since the app has no export for one. The protocol and results are below.\n\nProtocol\n- Query: pantry tool, action 'expiring', days 3. This returns items whose best-before date falls within 3 days, including items already past it.\n- Date handling: days until expiry is best-before minus today. Today is taken as 2026-12-15, which matches the tool's days_left values. A negative value means already expired.\n- Items with no best-before date are not in the 3-day window, so they are not counted. No exclusions were applied.\n- Reproduction: the pantry query was run twice in this conversation and returned identical results both times.\n\nSummary: 4 items expire within 3 days\n- Plain yogurt, 1 cup, fridge, best before 2026-12-14, expired 1 day ago\n- Baby spinach, 150 g, fridge, best before 2026-12-16, 1 day left\n- Milk, 1 L, fridge, best before 2026-12-17, 2 days left\n- Chicken breast, 500 g, fridge, best before 2026-12-18, 3 days left\n\nThese are quality dates, not safety verdicts. The pantry snapshot reflects stock at the time of the query. I have not changed anything in the pantry. If you have used, bought or thrown away any of these, tell me and I will update it.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_d7389f4e216e4a38bea578e1c143a5c3",
+      "case_id": "case_5ffad3b7a60b444f8bb4544dee1907b1",
+      "input_id": "step-3",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_d7389f4e216e4a38bea578e1c143a5c3",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-63c0b4598e87f9d9441373d9c1ba75b6",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "e032831dbb0b97e8fa6d8a894ab16e65a7779f0120eb9238d73450b539d935db",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "4614e721b657c4a2989916ea8d945204587c728fcd76bee31f15c613305a36e8"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

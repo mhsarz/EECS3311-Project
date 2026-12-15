@@ -1,0 +1,96 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "Here's a 25-minute recipe for 2 that uses your spinach, milk, chicken and green onions: Creamy Chicken and Spinach with Green Onions over White Rice.\n\nIngredients:\n- Chicken breast, 300 g (use soon)\n- Baby spinach, 150 g (use soon)\n- Milk, 0.2 L (use soon)\n- Green onions, half a bunch (in pantry)\n- Onion, 1 (in pantry)\n- Garlic, a quarter head (in pantry)\n- White rice, 150 g (in pantry)\n- Salt, 1 tsp, and black pepper, half a tsp (basic)\n- Vegetable oil, 1 tbsp (missing)\n\nSteps:\n- Simmer the rice in 300 ml of salted water on low for 15 minutes, covered.\n- Cut the chicken into thin strips and season with salt and pepper.\n- Chop the onion, mince the garlic and slice the green onions, keeping the white and green parts apart.\n- Cook the chicken in oil over medium-high heat for 5 to 6 minutes, then set it aside.\n- Soften the onion and green onion whites for 3 minutes, add the garlic for 30 seconds, then add the milk and warm it gently.\n- Stir in the spinach until wilted, return the chicken, and simmer 2 minutes until slightly thickened.\n- Serve the sauce over the rice and top with the sliced green onion tops.\n\nOnly the vegetable oil is missing. I haven't saved or cooked this recipe. Would you like me to save it, add the oil to your cart, or mark it as cooked once you've made it?",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_b1727343feff4e1db52712bbf3449d9f",
+      "case_id": "java-course-preflight",
+      "input_id": "step-2",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_b1727343feff4e1db52712bbf3449d9f",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-b337fba3ce9401ead22306678696473e",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "1574c07be4ece5b87e3c2d6b0d479b729fce6b989e7e154b0df575e36685ae45",
+          "size_bytes": 208,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "7a5d6579dc078c177688ddd62d10be5d6c744befdcdddbc27b19bf3e1a5ea6d7"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

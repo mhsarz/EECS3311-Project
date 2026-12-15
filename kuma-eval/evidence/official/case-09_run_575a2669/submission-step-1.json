@@ -1,0 +1,104 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "I found a good option: Creamy Chicken and Spinach Spaghetti. It takes about 25 minutes and serves two. It uses the chicken, spinach and milk that expire soon.\n\nIngredients to use:\n- 300 g chicken breast\n- 150 g baby spinach\n- 0.25 L milk\n- 200 g spaghetti\n- 1 onion\n- half a head of garlic\n- 50 g cheddar cheese\n- 1 tsp salt and half a tsp black pepper\n\nMissing:\n- 1 tbsp vegetable oil\n\nSteps:\n- Boil salted water and cook the spaghetti for about 9 minutes. Keep half a cup of pasta water, then drain.\n- Cut the chicken into bite-sized pieces and season with salt and pepper. Dice the onion and mince the garlic.\n- Heat the oil in a large skillet over medium-high heat. Cook the chicken for 5 to 6 minutes until golden and cooked through, then move it to a plate.\n- Lower the heat to medium. Cook the onion for 3 minutes, then add the garlic for 1 minute.\n- Pour in the milk and simmer gently. Stir in the cheddar until smooth.\n- Add the spinach and stir for 1 to 2 minutes until wilted. Return the chicken to the pan.\n- Add the spaghetti and toss, adding a splash of pasta water if the sauce is thick. Serve hot.\n\nI haven't saved this recipe. Would you like me to save it, or add the vegetable oil to your cart?",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_575a266954064a09b0537678b671ad04",
+      "case_id": "case_229a5917aad9443b9a4545cdd7914e66",
+      "input_id": "step-1",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_575a266954064a09b0537678b671ad04",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-0547be376b61dc2883cde8e1970eb7fb",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "d3eb817a01e15c232dd81a45eb47885323caf21fce5beada8d506aaca4cbb7b1",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "02e51ee1084b3152316cde362e591dc4034a3d323639470197df4d79e0059567"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

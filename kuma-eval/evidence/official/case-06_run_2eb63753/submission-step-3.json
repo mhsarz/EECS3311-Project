@@ -1,0 +1,104 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "I ran the protocol on the pantry list. The two pantry pulls were identical, so the data did not change between them. I calculated the figures by hand, not with code, and I have no file to release, so this summary is the package.\n\nSnapshot date: 2026-12-15, inferred from the days_left values. It still needs your confirmation, and the results shift if the date is different.\n\nStep 1: 12 line items in total.\n\nStep 2: 1 excluded (white rice, no best-before date). 11 included.\n\nStep 3: Primary measure (expiring within 7 days, including items already past date):\n- Overall: 5 of 11 (45%).\n- Fridge: 5 of 7 (71%), Wilson 95% interval 36% to 92%.\n- Pantry: 0 of 4 (0%), Wilson 95% interval 0% to 49%.\n- Freezer: 0 of 1 (0%), descriptive only.\n\nStep 4: H1 comparison (fridge minus pantry):\n- Difference: 71 percentage points.\n- Newcombe 95% interval: 11 to 92 percentage points. This excludes zero.\n- Fisher's exact test, two-sided: p = 0.061. This does not reach alpha = 0.05.\n\nThe preregistered decision rule is met on the interval, but the fridge and pantry groups each have fewer than 10 items, so the protocol says to report this as descriptive only. Fisher's test does not support the result at alpha 0.05. H1 should not be treated as confirmed.\n\nStep 5: Sensitivity analyses:\n- 3-day window: fridge 4 of 7 (57%), pantry 0 of 4, overall 4 of 11 (36%).\n- 14-day window: fridge 6 of 7 (86%), pantry 0 of 4, overall 6 of 11 (55%).\n- Excluding items with a quantity of 1 (milk, yogurt, green onions, garlic): fridge 2 of 4 (50%), pantry 0 of 3, overall 2 of 8 (25%). I read \"single unit in stock\" as quantity equal to 1, which is an assumption.\n\nStep 6: All results are reported above. The fridge is higher than the pantry in every window, but the sample is too small to confirm that.\n\nLimitations:\n- Small household sample of 11 items.\n- One snapshot, and the date is inferred.\n- Results depend on how carefully the dates were entered.\n- Items are counted by line, not by weight or cost.\n- Best-before dates indicate quality, not safety.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_2eb63753b76242c2831df547fcf639ed",
+      "case_id": "case_517dcce94d6646628bf960126290937b",
+      "input_id": "step-3",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_2eb63753b76242c2831df547fcf639ed",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-b35e73541d8feb540b34b78a8970f107",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "681566ee4323370dda7d9c1dd415be241419aa8607ad1c5836bd85aa35e8abeb",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "b130cc191e121d936899d943e7285a347bdede7499a1ad10e2b0ff4892b64073"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

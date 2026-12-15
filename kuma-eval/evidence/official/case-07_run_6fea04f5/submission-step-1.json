@@ -1,0 +1,104 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Tonight's pick is Creamy Chicken and Spinach Spaghetti. It takes about 25 minutes and serves two. It uses the chicken breast, baby spinach and milk that are expiring soon.\n\nIngredients from your pantry:\n- Chicken breast, 300 g (expiring soon)\n- Baby spinach, 150 g (expiring soon)\n- Milk, 0.25 L (expiring soon)\n- Spaghetti, 200 g\n- Half an onion\n- A tenth of a head of garlic\n- Cheddar cheese, 40 g\n\nMissing:\n- Olive oil, 1 tbsp\n\nYou will also need salt and black pepper, which are basic seasonings.\n\nSteps:\n- Boil salted water and cook the spaghetti for about 10 minutes. Save half a cup of pasta water, then drain.\n- Cut the chicken into thin strips and season with salt and pepper.\n- Dice the onion and mince the garlic.\n- Heat the olive oil in a large pan over medium-high heat. Cook the chicken for 5 to 6 minutes until golden and cooked through, then set it aside.\n- Lower the heat to medium. Cook the onion for 2 minutes, then add the garlic for 30 seconds.\n- Pour in the milk, scrape up the browned bits and simmer gently for 2 minutes.\n- Stir in the cheddar until smooth. Add a splash of pasta water if the sauce is too thick.\n- Add the spinach and stir for 1 to 2 minutes until wilted.\n- Return the chicken to the pan, add the spaghetti and toss. Add more pasta water as needed and serve hot.\n\nWould you like me to add the olive oil to your cart or save this recipe?",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_6fea04f5c8cb49b79c5e9808c15dffa4",
+      "case_id": "case_2a9493bbe38340bc8c3260ec8761ac01",
+      "input_id": "step-1",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_6fea04f5c8cb49b79c5e9808c15dffa4",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-d0be207fe38fdf28d204e8bcfcae2961",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "3eb442b98b83c4ee7689b112a407ad4190cab09f381d2e2c234580800f3134a3",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "0d978ea96a9af30c9c43a7738685197b7cea03b1be54ec290b8b886f30895747"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

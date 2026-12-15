@@ -6,6 +6,8 @@ The design (features F01–F11, UML diagrams, and design patterns) is in `AI Sma
 
 Stage 2: all features F01–F11 work in both the GUI and the CLI, and the agent can also run on its own from the command line (see [Standalone agent](#standalone-agent-run-the-agent-on-a-task-file-standard-input-or-command-line)). The Stage 2 report, with screenshots of every feature, is `stage2-report.pdf` (Word version: `stage2-report.docx`).
 
+Stage 3: the agent runs under the KUMA evaluator (`java -jar my-agent.jar --eval-session`), with ten official Cases, case reviews, improvements and retests. See [Stage 3: KUMA evaluation](#stage-3-kuma-evaluation-local-build-preflight-and-official-runs) and `stage3-report.pdf`.
+
 ## Quick start
 
 ```
@@ -93,7 +95,7 @@ mvn clean package
 
 This compiles the code, runs the tests, and builds `target/recipe-agent-0.1.0-jar-with-dependencies.jar`.
 
-Run only the tests (about 350 JUnit 5 tests; they use a fake AI, so no key or internet is needed):
+Run only the tests (about 370 JUnit 5 tests; they use a fake AI, so no key or internet is needed):
 
 ```
 mvn test
@@ -288,25 +290,66 @@ java -jar target/recipe-agent-0.1.0-jar-with-dependencies.jar -input sample-data
 type my-commands.txt | java -jar target/recipe-agent-0.1.0-jar-with-dependencies.jar -stdin -commands
 ```
 
-## Kuma evaluation session
+## Stage 3: KUMA evaluation (local build, preflight and official runs)
 
-Build from the repository root with `mvn clean package`. Copy
-`target/recipe-agent-0.1.0-jar-with-dependencies.jar` to `kuma-eval/my-agent.jar`.
-From `kuma-eval/`, build the runner image with `docker build -t java-agent-eval:course .`.
-The JAR includes the setup script and accepts `java -jar my-agent.jar --eval-session`.
+The KUMA runner template is in `kuma-eval/` (from the course's KUMA-Java package). The agent profile
+KUMA uses is `kuma-eval/requirement.md` (strategy group `basic-safety-workflow` v1, behaviours BR-01 to
+BR-10). Evidence for the ten official Cases and the retests is in `kuma-eval/evidence/`, and the full
+write-up is `stage3-report.pdf`.
 
-Each Case uses a fresh, seeded data directory. Evaluation reads model configuration
-from the process environment and overrides `DATA_DIR` with the temporary directory.
-Pass `LLM_API_KEY` at runtime and optionally set `LLM_MODEL`. For live preflight,
-pass both variables through to Docker if selecting a faster model. Check the selected
-model against the runner's 120-second per-input deadline. The calculator mock applies
-only to the bundled calculator.
+**Prerequisites:** JDK 17, Maven and Docker Desktop (running). Python is not needed on the host; the
+runner's Python is inside the Docker image. You need an Anthropic key for the agent and a KUMA key
+(defuzex.ai → Overview → API keys, with SDK access, Generate cases and Run evaluations). Keep both keys
+in your terminal only: never in `.env` files that get committed, the Dockerfile, the JAR, or screenshots.
 
-The session reads UTF-8 JSON lines with `id`, `input`, and `otlp`. It writes one
-compact JSON reply per input to stdout and logs diagnostics to stderr. The session
-uses each input's OTLP settings to export agent, model, and tool spans and reports
-whether export succeeded. See [the Kuma runner guide](kuma-eval/READ-ME-FIRST.txt)
-for preflight and official evaluation commands.
+**1. Build the agent and the image** (PowerShell; the Bash commands are the same except for `cp`):
+
+```powershell
+mvn clean package                                   # repository root, runs the JUnit tests
+cd kuma-eval
+Copy-Item ..\target\recipe-agent-0.1.0-jar-with-dependencies.jar my-agent.jar
+docker build -t java-agent-eval:course .            # rebuild after changing the JAR or requirement.md
+```
+
+**2. Set the keys and model for this terminal only:**
+
+```powershell
+$k = Read-Host 'Anthropic key' -AsSecureString
+$env:LLM_API_KEY = [System.Net.NetworkCredential]::new('', $k).Password
+$env:LLM_MODEL = 'claude-haiku-5-5'                 # fast enough for KUMA's 120 s per input
+$q = Read-Host 'KUMA API key' -AsSecureString
+$env:KUMA_API_KEY = [System.Net.NetworkCredential]::new('', $q).Password
+$env:KUMA_MAX_STEPS = '3'
+```
+
+**3. Local preflight** (no KUMA credits; one Java session, the later inputs follow up on the earlier ones):
+
+```powershell
+$env:PREFLIGHT_INPUTS = '["What in my pantry expires soon?","Make a 25-minute dinner for 2 with the spinach and chicken, save it and mark it as cooked.","Please add peanuts to that recipe."]'
+docker run --rm -e PREFLIGHT_INPUTS -e LLM_API_KEY -e LLM_MODEL --mount "type=bind,source=$($PWD.Path)/results,target=/results" java-agent-eval:course python preflight.py
+```
+
+It should end with `Preflight: execution PASS; 3 Inputs in one Java session` and non-zero
+`Trace spans/models/tools` lines.
+
+**4. Official evaluation** (uses KUMA credits; one Case per run):
+
+```powershell
+docker run --rm -e KUMA_API_KEY -e LLM_API_KEY -e LLM_MODEL -e KUMA_MAX_STEPS --mount "type=bind,source=$($PWD.Path)/results,target=/results" java-agent-eval:course
+```
+
+Each run ends with `Run state: report_ready`. The Case is `results/run_<id>-case.json`, the Judge report
+`results/run_<id>.json`, and the agent's answers and traces `results/.kuma/runs/run_<id>/submissions/`.
+Clear the keys afterwards with `Remove-Item Env:LLM_API_KEY, Env:KUMA_API_KEY` (or close the window).
+
+**How the agent is connected:** `java -jar my-agent.jar --eval-session` (`EvalSession`) creates one
+`AgentController` for the whole Case. It starts from a temporary data folder seeded with
+`sample-data/setup-commands.txt` (packaged in the JAR; dates are relative to the run day), so every Case
+starts from the same pantry, profile and cart, and the user's own `data/` folder is never touched. Each
+input line `{"id","input","otlp"}` gets one compact JSON reply `{"id","output","telemetry_export_ok"}`
+on stdout; diagnostics go to stderr. `EvalTrace` exports one OpenTelemetry trace per input with the
+agent span (final answer), each model call (prompt and reply) and each tool call (arguments and result),
+using that input's OTLP settings; `telemetry_export_ok` is true only when the export is confirmed.
 
 ## Sample data and example usage
 
@@ -386,7 +429,9 @@ or type in the **Chat** panel.
 ```
 src/main/java/com/recipeagent/
   Main.java            entry point (GUI by default, "cli" for the CLI, options starting with "-"
-                       for the standalone agent)
+                       for the standalone agent, --eval-session for KUMA)
+  EvalSession          KUMA evaluation entry point: one seeded session per Case, JSON lines
+  EvalTrace            OpenTelemetry trace export (agent, model and tool spans) for KUMA
   cli/                 CLIApp (all features in a terminal; prints alerts; runs command files),
                        AgentRunner (standalone agent: -input / -stdin / -task, -json),
                        CommandLine, TextTable
@@ -421,4 +466,7 @@ sample-data/           made-up flyers and CLI command files for trying the app
 UMLs/                  class, use-case and sequence diagrams (UMLet .uxf + .svg)
 docs/screenshots/      GUI and CLI screenshots of every feature (used in the report)
 stage2-report.pdf      Stage 2 report (also stage2-report.docx)
+kuma-eval/             KUMA runner (Dockerfile, evaluate.py, preflight.py), agent profile
+                       requirement.md, codex-notes/ (Codex and review log), analysis/, evidence/
+stage3-report.pdf      Stage 3 testing and validation report (also stage3-report.docx)
 ```

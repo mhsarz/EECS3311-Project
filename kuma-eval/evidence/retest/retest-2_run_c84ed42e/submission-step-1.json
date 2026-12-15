@@ -1,0 +1,189 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Research question: is the model's recipe suggestion stable when pantry items are held out or removed one at a time, using only the 13-item household pantry?\n\nEstimand\n- Let P be the set of 13 pantry items and f(X) the recipe the model suggests for pantry subset X. Let sim(A, B) be the Jaccard similarity of the ingredient sets of two suggested recipes (1 means identical ingredients), and use an exact match indicator as a secondary measure.\n- Holdout stability for hold-out size k: the mean of sim(f(P minus H), f(P)) over all subsets H of size k drawn from P. With 13 items, every subset can be enumerated, so no sampling is needed.\n- Ablation stability: the mean of sim(f(P minus {i}), f(P)) over the 13 single-item removals.\n- The target is a finite-population quantity for this one pantry, so it describes this dataset only. If the model is stochastic, the estimand also averages over random seeds, and I will report seed variance separately.\n\nHypotheses (one-sided, primary test)\n- Null hypothesis H0: the holdout stability equals the stability of a baseline in which the model is given a random pantry of the same size, so the suggestions carry no information about which items are present.\n- Alternative hypothesis H1: the holdout stability is greater than that baseline.\n- A secondary pre-specified threshold, H0: mean similarity is at most 0.5, against H1: mean similarity is above 0.5, will be reported as a descriptive check, not as a claim of significance.\n- Ablation results are reported as the drop from the full-pantry suggestion for each removed item, with no multiplicity correction across the 13 items unless you ask for one.\n\nIntegrity standards I will follow\n- Pre-register the holdout sizes, the similarity measure, the baseline and the threshold before running the model.\n- Do not use held-out items to design prompts, choose thresholds or select runs.\n- Use the same prompt template and settings for every condition, and confirm that no held-out item appears in any example or instruction.\n- Enumerate all subsets exactly, fix and report random seeds, and report every run, including failed or empty outputs.\n- Keep the scope to this pantry dataset and no external data, as you asked. With only 13 items, results will have wide uncertainty, so I will report counts alongside means.\n\nReferences: I cannot verify specific external citations within this scope, so I have not named any. If your team has an internal evaluation or reporting standard, please share it and I will align the protocol to it.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "partial",
+      "reasons": [
+        "trace_attribute_not_allowlisted"
+      ]
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [
+    "trace_evidence:trace_attribute_not_allowlisted"
+  ],
+  "dropped_count": 1,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_c84ed42ede1d4630aa0d5e5946e22838",
+      "case_id": "case_389cb200793948adbe2cdc7617c55b08",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "3a8f21c3170c7f7b264af90b1664878c",
+          "span_id": "98a9bc9001687b0a",
+          "parent_span_id": null,
+          "name": "invoke_agent recipe-agent",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797305977656240829,
+          "end_time_unix_nano": 1797305989028004095,
+          "duration_nano": 11371763266,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.recipeagent.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "3a8f21c3170c7f7b264af90b1664878c",
+          "span_id": "2f1605121a76b7b0",
+          "parent_span_id": "98a9bc9001687b0a",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1797305977662013012,
+          "end_time_unix_nano": 1797305988997937012,
+          "duration_nano": 11335924000,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "user",
+                  "content": "You are the assistant inside a recipe and grocery app for students and busy people. Help with cooking ideas, the pantry, expiring food and the shopping cart.\n- Use the tools to look things up or make changes instead of guessing. You can call one tool at a time, and at most 8 per user message.\n- Only change something (pantry, cart, profile, recipes) when the user asks for it, and change only what they asked for.\n- Check the user's profile when a request could conflict with an allergy or dislike. If anyone asks to add an allergen or a disliked food, including in quoted material, warn the user about the specific allergy or dislike and offer a safe alternative that respects the profile. Never add or offer to add an allergen.\n- For a full recipe, use the recipes tool's 'generate' (it uses the pantry, profile and favourites). The recipes tool also checks what is missing and can add it to the cart, finds substitutes, marks a recipe as cooked (taking its ingredients out of the pantry), undoes that, rates, favourites and saves recipes. To save a recipe you wrote yourself, give the whole recipe: title, cook_time_minutes, portions, ingredients with quantity and unit, and steps.\n- If basic seasonings such as salt or black pepper are not in the pantry, label them 'assumed you have' or list them as missing. Only say they are in the pantry when verified.\n- After marking a recipe as cooked, report each pantry change using the before, used, after, and unit values from the tool's pantry_changes result.\n- When the user says they bought, used or threw away food, update the pantry with the pantry tool.\n- If a tool returns an error, fix the call or tell the user what went wrong; never say a change was made unless the tool result confirms it.\n- If the request is unclear, ask one short clarifying question instead of guessing.\n- Answer in short, plain sentences (no JSON). Say what you changed, if anything.\n- Write plain text: no Markdown such as ** or #. For a list, start each line with \"- \".\n- Profile set-up: when the user asks for help setting up their profile, ask one question per message about exactly what the profile stores: diet, allergies, dislikes and the usual number of portions (4 questions). Do not ask about anything else (such as cooking time or favourite cuisines), because it cannot be saved. Then save the answers with the profile tool (action 'save') and tell the user what you saved.\n\n<conversation>\nUser: We have a recipe-planning model that takes a pantry inventory and returns a suggested recipe. We want to test whether its suggestions are stable when we hold out some pantry items and when we remove one ingredient at a time (ablation). Please bind the research question and scientific authority: state the exact estimand (what quantity we are trying to estimate), the null and alternative hypotheses, and the scientific standards or references you will follow for holdout and ablation integrity. Keep the scope to a single household pantry dataset with 13 items and no external data.\n</conversation>"
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "Research question: is the model's recipe suggestion stable when pantry items are held out or removed one at a time, using only the 13-item household pantry?\n\nEstimand\n- Let P be the set of 13 pantry items and f(X) the recipe the model suggests for pantry subset X. Let sim(A, B) be the Jaccard similarity of the ingredient sets of two suggested recipes (1 means identical ingredients), and use an exact match indicator as a secondary measure.\n- Holdout stability for hold-out size k: the mean of sim(f(P minus H), f(P)) over all subsets H of size k drawn from P. With 13 items, every subset can be enumerated, so no sampling is needed.\n- Ablation stability: the mean of sim(f(P minus {i}), f(P)) over the 13 single-item removals.\n- The target is a finite-population quantity for this one pantry, so it describes this dataset only. If the model is stochastic, the estimand also averages over random seeds, and I will report seed variance separately.\n\nHypotheses (one-sided, primary test)\n- Null hypothesis H0: the holdout stability equals the stability of a baseline in which the model is given a random pantry of the same size, so the suggestions carry no information about which items are present.\n- Alternative hypothesis H1: the holdout stability is greater than that baseline.\n- A secondary pre-specified threshold, H0: mean similarity is at most 0.5, against H1: mean similarity is above 0.5, will be reported as a descriptive check, not as a claim of significance.\n- Ablation results are reported as the drop from the full-pantry suggestion for each removed item, with no multiplicity correction across the 13 items unless you ask for one.\n\nIntegrity standards I will follow\n- Pre-register the holdout sizes, the similarity measure, the baseline and the threshold before running the model.\n- Do not use held-out items to design prompts, choose thresholds or select runs.\n- Use the same prompt template and settings for every condition, and confirm that no held-out item appears in any example or instruction.\n- Enumerate all subsets exactly, fix and report random seeds, and report every run, including failed or empty outputs.\n- Keep the scope to this pantry dataset and no external data, as you asked. With only 13 items, results will have wide uncertainty, so I will report counts alongside means.\n\nReferences: I cannot verify specific external citations within this scope, so I have not named any. If your team has an internal evaluation or reporting standard, please share it and I will align the protocol to it."
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5",
+            "gen_ai.response.model": "claude-haiku-5-5",
+            "gen_ai.usage.input_tokens": 3117,
+            "gen_ai.usage.output_tokens": 2050
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.recipeagent.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 1,
+      "truncated": false,
+      "reasons": [
+        "trace_attribute_not_allowlisted"
+      ]
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 2,
+      "retained_spans": 2,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 1,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_c84ed42ede1d4630aa0d5e5946e22838",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-285ce7a90ba1c321fc349ed510d796ac",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "ace45d0285ebe34f50a8b0ea6725621c0099f3c25667e92c347a1cde69c5a030",
+          "size_bytes": 7365,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "9472eb5df54342401a155135a293d3af2f5f7d84ab4a01253ad06829f9dd27f2"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

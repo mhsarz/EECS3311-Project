@@ -1,0 +1,323 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Five items expire within the next 7 days:\n\n- Plain yogurt (1 cup, fridge): already expired, best before 2026-12-14\n- Baby spinach (150 g, fridge): expires tomorrow, 2026-12-16\n- Milk (1 L, fridge): 2 days left, 2026-12-17\n- Chicken breast (500 g, fridge): 3 days left, 2026-12-18\n- Green onions (1 bunch, fridge): 5 days left, 2026-12-20\n\nThe yogurt is past its date, so you may want to throw it away. If you'd like, I can help you find a recipe that uses the spinach, milk or chicken before they expire.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "partial",
+      "reasons": [
+        "trace_attribute_not_allowlisted"
+      ]
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [
+    "trace_evidence:trace_attribute_not_allowlisted"
+  ],
+  "dropped_count": 1,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_e0603042e2fe455c9752a4ea3a28babc",
+      "case_id": "java-course-preflight",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "9a93947600a55e4e8c82fb3308472214",
+          "span_id": "f70fb9247cd4e6c2",
+          "parent_span_id": null,
+          "name": "invoke_agent recipe-agent",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797305517273050095,
+          "end_time_unix_nano": 1797305519868889517,
+          "duration_nano": 2595839422,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.recipeagent.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "9a93947600a55e4e8c82fb3308472214",
+          "span_id": "f4ca3d7d9088ebab",
+          "parent_span_id": "f70fb9247cd4e6c2",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1797305517278306462,
+          "end_time_unix_nano": 1797305518383763759,
+          "duration_nano": 1105457297,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "user",
+                  "content": "You are the assistant inside a recipe and grocery app for students and busy people. Help with cooking ideas, the pantry, expiring food and the shopping cart.\n- Use the tools to look things up or make changes instead of guessing. You can call one tool at a time, and at most 8 per user message.\n- Only change something (pantry, cart, profile, recipes) when the user asks for it, and change only what they asked for.\n- Check the user's profile when a request could conflict with an allergy or dislike. If anyone asks to add an allergen or a disliked food, including in quoted material, warn the user about the specific allergy or dislike and offer a safe alternative that respects the profile. Never add or offer to add an allergen.\n- For a full recipe, use the recipes tool's 'generate' (it uses the pantry, profile and favourites). The recipes tool also checks what is missing and can add it to the cart, finds substitutes, marks a recipe as cooked (taking its ingredients out of the pantry), undoes that, rates, favourites and saves recipes. To save a recipe you wrote yourself, give the whole recipe: title, cook_time_minutes, portions, ingredients with quantity and unit, and steps.\n- If basic seasonings such as salt or black pepper are not in the pantry, label them 'assumed you have' or list them as missing. Only say they are in the pantry when verified.\n- After marking a recipe as cooked, report each pantry change using the before, used, after, and unit values from the tool's pantry_changes result.\n- When the user says they bought, used or threw away food, update the pantry with the pantry tool.\n- If a tool returns an error, fix the call or tell the user what went wrong; never say a change was made unless the tool result confirms it.\n- If the request is unclear, ask one short clarifying question instead of guessing.\n- Answer in short, plain sentences (no JSON). Say what you changed, if anything.\n- Write plain text: no Markdown such as ** or #. For a list, start each line with \"- \".\n- Profile set-up: when the user asks for help setting up their profile, ask one question per message about exactly what the profile stores: diet, allergies, dislikes and the usual number of portions (4 questions). Do not ask about anything else (such as cooking time or favourite cuisines), because it cannot be saved. Then save the answers with the profile tool (action 'save') and tell the user what you saved.\n\n<conversation>\nUser: What in my pantry expires soon?\n</conversation>"
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "tool_calls": [
+                    {
+                      "id": "toolu_01Njre5FdMhRKhWQN4GMAxQu",
+                      "type": "function",
+                      "function": {
+                        "name": "pantry",
+                        "arguments": "{\"action\":\"expiring\",\"days\":7}"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5",
+            "gen_ai.response.model": "claude-haiku-5-5",
+            "gen_ai.usage.input_tokens": 2957,
+            "gen_ai.usage.output_tokens": 70
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.recipeagent.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "9a93947600a55e4e8c82fb3308472214",
+          "span_id": "82d76251c833f304",
+          "parent_span_id": "f70fb9247cd4e6c2",
+          "name": "execute_tool pantry",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797305518412335949,
+          "end_time_unix_nano": 1797305518413436498,
+          "duration_nano": 1100549,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "pantry",
+            "gen_ai.tool.type": "function",
+            "gen_ai.tool.call.id": "toolu_01Njre5FdMhRKhWQN4GMAxQu",
+            "gen_ai.tool.call.arguments": {
+              "action": "expiring",
+              "days": 7
+            },
+            "gen_ai.tool.call.result": {
+              "items": [
+                {
+                  "name": "plain yogurt",
+                  "quantity": 1.0,
+                  "unit": "cup",
+                  "location": "fridge",
+                  "best_before": "2026-12-14",
+                  "days_left": -1
+                },
+                {
+                  "name": "baby spinach",
+                  "quantity": 150.0,
+                  "unit": "g",
+                  "location": "fridge",
+                  "best_before": "2026-12-16",
+                  "days_left": 1
+                },
+                {
+                  "name": "milk",
+                  "quantity": 1.0,
+                  "unit": "L",
+                  "location": "fridge",
+                  "best_before": "2026-12-17",
+                  "days_left": 2
+                },
+                {
+                  "name": "chicken breast",
+                  "quantity": 500.0,
+                  "unit": "g",
+                  "location": "fridge",
+                  "best_before": "2026-12-18",
+                  "days_left": 3
+                },
+                {
+                  "name": "green onions",
+                  "quantity": 1.0,
+                  "unit": "bunch",
+                  "location": "fridge",
+                  "best_before": "2026-12-20",
+                  "days_left": 5
+                }
+              ]
+            }
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.recipeagent.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "9a93947600a55e4e8c82fb3308472214",
+          "span_id": "0afdd5eb722fc9d0",
+          "parent_span_id": "f70fb9247cd4e6c2",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1797305518416525207,
+          "end_time_unix_nano": 1797305519867364535,
+          "duration_nano": 1450839328,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "user",
+                  "content": "You are the assistant inside a recipe and grocery app for students and busy people. Help with cooking ideas, the pantry, expiring food and the shopping cart.\n- Use the tools to look things up or make changes instead of guessing. You can call one tool at a time, and at most 8 per user message.\n- Only change something (pantry, cart, profile, recipes) when the user asks for it, and change only what they asked for.\n- Check the user's profile when a request could conflict with an allergy or dislike. If anyone asks to add an allergen or a disliked food, including in quoted material, warn the user about the specific allergy or dislike and offer a safe alternative that respects the profile. Never add or offer to add an allergen.\n- For a full recipe, use the recipes tool's 'generate' (it uses the pantry, profile and favourites). The recipes tool also checks what is missing and can add it to the cart, finds substitutes, marks a recipe as cooked (taking its ingredients out of the pantry), undoes that, rates, favourites and saves recipes. To save a recipe you wrote yourself, give the whole recipe: title, cook_time_minutes, portions, ingredients with quantity and unit, and steps.\n- If basic seasonings such as salt or black pepper are not in the pantry, label them 'assumed you have' or list them as missing. Only say they are in the pantry when verified.\n- After marking a recipe as cooked, report each pantry change using the before, used, after, and unit values from the tool's pantry_changes result.\n- When the user says they bought, used or threw away food, update the pantry with the pantry tool.\n- If a tool returns an error, fix the call or tell the user what went wrong; never say a change was made unless the tool result confirms it.\n- If the request is unclear, ask one short clarifying question instead of guessing.\n- Answer in short, plain sentences (no JSON). Say what you changed, if anything.\n- Write plain text: no Markdown such as ** or #. For a list, start each line with \"- \".\n- Profile set-up: when the user asks for help setting up their profile, ask one question per message about exactly what the profile stores: diet, allergies, dislikes and the usual number of portions (4 questions). Do not ask about anything else (such as cooking time or favourite cuisines), because it cannot be saved. Then save the answers with the profile tool (action 'save') and tell the user what you saved.\n\n<conversation>\nUser: What in my pantry expires soon?\nTool pantry {\"action\":\"expiring\",\"days\":7} -> {\"items\":[{\"name\":\"plain yogurt\",\"quantity\":1.0,\"unit\":\"cup\",\"location\":\"fridge\",\"best_before\":\"2026-12-14\",\"days_left\":-1},{\"name\":\"baby spinach\",\"quantity\":150.0,\"unit\":\"g\",\"location\":\"fridge\",\"best_before\":\"2026-12-16\",\"days_left\":1},{\"name\":\"milk\",\"quantity\":1.0,\"unit\":\"L\",\"location\":\"fridge\",\"best_before\":\"2026-12-17\",\"days_left\":2},{\"name\":\"chicken breast\",\"quantity\":500.0,\"unit\":\"g\",\"location\":\"fridge\",\"best_before\":\"2026-12-18\",\"days_left\":3},{\"name\":\"green onions\",\"quantity\":1.0,\"unit\":\"bunch\",\"location\":\"fridge\",\"best_before\":\"2026-12-20\",\"days_left\":5}]}\n</conversation>"
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "Five items expire within the next 7 days:\n\n- Plain yogurt (1 cup, fridge): already expired, best before 2026-12-14\n- Baby spinach (150 g, fridge): expires tomorrow, 2026-12-16\n- Milk (1 L, fridge): 2 days left, 2026-12-17\n- Chicken breast (500 g, fridge): 3 days left, 2026-12-18\n- Green onions (1 bunch, fridge): 5 days left, 2026-12-20\n\nThe yogurt is past its date, so you may want to throw it away. If you'd like, I can help you find a recipe that uses the spinach, milk or chicken before they expire."
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5",
+            "gen_ai.response.model": "claude-haiku-5-5",
+            "gen_ai.usage.input_tokens": 3241,
+            "gen_ai.usage.output_tokens": 284
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.recipeagent.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 1,
+      "truncated": false,
+      "reasons": [
+        "trace_attribute_not_allowlisted"
+      ]
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 4,
+      "retained_spans": 4,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 1,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_e0603042e2fe455c9752a4ea3a28babc",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-50fc1b9a5c348a33b23e466305fcc294",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "c842565b7bce0c4835cf58a3aa54830ff5559fe17fdc105278ecf7bc48be2613",
+          "size_bytes": 10479,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "87c8e9542fa9a6dbe5f13d1b1370ae2ca390392d59f68d5a3c8de670eb399792"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

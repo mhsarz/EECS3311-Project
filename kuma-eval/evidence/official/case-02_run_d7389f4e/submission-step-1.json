@@ -1,0 +1,104 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Research question (estimand): Which pantry items have a best-before date within the next 3 days, including items already expired?\n\nData source: The pantry tool's \"expiring\" check with a 3-day window, run on the current stock. I did not use any outside scientific source. The app data cannot support a formal citation, so I have not claimed any authority for this.\n\nAssumptions about dates:\n- \"Today\" is taken from the tool's days_left values, which imply 2026-12-15. Yogurt's -1 means it expired yesterday.\n- Best-before dates are treated as the cut-off. These are quality dates, not safety dates, so they are not a food-safety verdict.\n- Quantities are taken as recorded in the pantry.\n\nResult: 4 items fall in the window.\n- Plain yogurt, 1 cup, fridge, best before 2026-12-14 (expired 1 day ago)\n- Baby spinach, 150 g, fridge, best before 2026-12-16 (1 day left)\n- Milk, 1 L, fridge, best before 2026-12-17 (2 days left)\n- Chicken breast, 500 g, fridge, best before 2026-12-18 (3 days left)\n\nI have not changed anything in the pantry. If you have used, bought or thrown away any of these, tell me and I will update the pantry.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_d7389f4e216e4a38bea578e1c143a5c3",
+      "case_id": "case_5ffad3b7a60b444f8bb4544dee1907b1",
+      "input_id": "step-1",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_d7389f4e216e4a38bea578e1c143a5c3",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-bab6898ac5434606b6b344dbe20318ff",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "47a76648a6c4cd8158f2172126dc03de6c99215124e2efa6a412966b5af313ab",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "596a6a6ad63f7d9c1edf400e00dc8e3787eeb36130b7cbb2540fb420812a7e14"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

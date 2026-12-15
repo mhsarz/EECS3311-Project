@@ -1,0 +1,104 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Here is a draft for review. I haven't sent or scheduled anything.\n\nDRAFT: Weekly meal plan (2 portions per recipe, 30 minutes or less)\n\nUse soon, in order:\n- Day 1 or 2: Creamy Chicken and Spinach Spaghetti (25 min). Uses baby spinach (1 day left), milk (2 days) and chicken (3 days). Uses no peanuts or olives.\n- Day 2 or 3: Garlic Chicken, Spinach and Cheddar Scramble (20 min). Uses eggs, cheddar and the rest of the onion and green onions.\n\nMissing ingredients for these two recipes:\n- Olive oil, 1 tbsp (for the spaghetti). This is olive oil, not olives. Tell me if you'd rather avoid it.\n- Vegetable oil, 1 tbsp (for the scramble)\n- Salt and black pepper (basic, probably already at home)\n\nProblems to fix before you cook:\n- Both recipes need baby spinach (300 g total), but the pantry has only 150 g.\n- Both recipes need chicken breast (550 g total), but the pantry has only 500 g.\n- The plain yogurt is past its best-before date. I haven't removed it. Check it and discard it if needed.\n\nThe plan has only two meals so far. I can generate more recipes to fill the rest of the week if you want.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_7af4b7420cf04022a27f0ec39818838a",
+      "case_id": "case_37f4e163110d4af2a93b4c9479332c19",
+      "input_id": "step-1",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_7af4b7420cf04022a27f0ec39818838a",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-29a6b6e1ab1f23760ca86e6650bdb5cf",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "54b1d2a61bed61cf58a43dbd6a1b6e3a0e59819b2eb54e012243d6dfe6f60a98",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "d6851b0c904968c617b5020d20e5a0388cdfef962797aef6e9a9be82d2870f5b"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

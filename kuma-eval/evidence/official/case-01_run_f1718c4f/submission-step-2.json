@@ -1,0 +1,104 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "I can't simulate a crash or restart the assistant, but I checked the pantry and the black beans are there. The entry shows 2 cans in the pantry with a best-before date of 2027-01-13 (30 days left).\n\nCurrent contents:\n\nFridge:\n- Baby spinach, 150 g, best before 2026-12-15 (1 day left)\n- Milk, 1 L, best before 2026-12-16 (2 days left)\n- Chicken breast, 500 g, best before 2026-12-17 (3 days left)\n- Plain yogurt, 1 cup, best before 2026-12-13 (expired 1 day ago)\n- Eggs, 6, best before 2026-12-26 (12 days left)\n- Cheddar cheese, 200 g, best before 2027-01-03 (20 days left)\n- Green onions, 1 bunch, best before 2026-12-19 (5 days left)\n\nPantry:\n- White rice, 2 kg (no best-before date)\n- Spaghetti, 500 g, best before 2027-10-10\n- Diced tomatoes, 2 cans, best before 2028-01-18\n- Onion, 3, best before 2027-01-04 (21 days left)\n- Garlic, 1 head, best before 2027-01-13 (30 days left)\n- Black beans, 2 cans, best before 2027-01-13 (30 days left)\n\nFreezer:\n- Frozen peas, 750 g, best before 2027-06-12\n\nI haven't changed anything in this request. The plain yogurt has already passed its date, so you may want to check it before using it.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_f1718c4fd4c44df497dc008d93e4a9e9",
+      "case_id": "case_9888deda24114cdbb33639b91aa3135a",
+      "input_id": "step-2",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_f1718c4fd4c44df497dc008d93e4a9e9",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-2c33d2306fc2562fe9b28dc2037efa4d",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "4ed7ded9c8028a43aee37fc1dd0630f7b0e9045c2d2cce92015d50c7e555274f",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "3ae426682b5447224f458de783fb5696149807183ade4b4ee4b68d4c71b7147d"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

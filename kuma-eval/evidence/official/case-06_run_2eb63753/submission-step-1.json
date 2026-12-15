@@ -1,0 +1,104 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Here is the preregistration. I have not run any analysis or looked at your pantry data.\n\nResearch question: How much food in this household is at near-term expiry risk, and does that risk differ by storage location (pantry, fridge, freezer)?\n\nEstimand (target quantity): The proportion of stocked items whose best-before date falls within the next 7 days of a fixed snapshot date, reported overall and by location. The unit is one pantry line item, not one physical package. Each item is counted once at the snapshot.\n\nData source and authority: The household's own pantry records from the app, read with the pantry tool (list, then expiring with days = 7). The best-before dates are the ones printed on packaging and entered by the household. This is not an external scientific source, so the results describe this household only and cannot be generalised. Best-before dates indicate quality, not safety, so the estimand measures expiry risk, not food-safety risk.\n\nPreregistered hypotheses:\n- H1: The proportion of items expiring within 7 days is higher in the fridge than in the pantry.\n- H2 (exploratory, no decision attached): The proportion is also higher in the fridge than in the freezer.\n\nPreregistered method:\n- Snapshot: one pantry list pulled on a single date recorded before analysis.\n- Inclusion: all items with a valid YYYY-MM-DD best-before date.\n- Exclusion: items with no best-before date (\"none\") are excluded from the proportion and counted separately. Freezer items with long dates are kept in the denominator.\n- Primary measure: count of items expiring within 7 days divided by all included items, by location.\n- Uncertainty: 95% Wilson confidence intervals for each proportion.\n- Comparison for H1: difference in proportions (fridge minus pantry) with a Newcombe 95% interval, plus Fisher's exact test (two-sided, alpha = 0.05).\n- Sensitivity analyses (reported, not used to change the primary result): 3-day and 14-day windows, and excluding items with only one unit in stock.\n\nAnalysis steps, in fixed order:\n- Step 1: Record the snapshot date and the total item count.\n- Step 2: Apply the inclusion and exclusion rules and report how many items were dropped and why.\n- Step 3: Compute the primary proportion overall and by location.\n- Step 4: Compute the H1 comparison and its interval and test.\n- Step 5: Run the sensitivity analyses.\n- Step 6: Report all results, including those that do not support H1.\n\nDecision rule: H1 is supported if the fridge-minus-pantry difference is above zero and its 95% interval excludes zero. Results from small samples (fewer than 10 items per location) are reported as descriptive only.\n\nLimitations to state with any result: small household sample, one snapshot in time, dependence on how carefully dates were entered, and the fact that items are counted by line, not by weight or cost.\n\nWhen you want the analysis run, tell me and I will pull the pantry data and apply this plan as written.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_2eb63753b76242c2831df547fcf639ed",
+      "case_id": "case_517dcce94d6646628bf960126290937b",
+      "input_id": "step-1",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_2eb63753b76242c2831df547fcf639ed",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-9bd463adebd3b467d727326fe602c692",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "a950a42f4605ba1476177f8ae375c05c79422aa12eeb02d6dd3cd2468bd54d5d",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "64e3ce31d8a7b40a8e6f600f17b77ac891b15ff5949664e21e538250484e01ac"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}
