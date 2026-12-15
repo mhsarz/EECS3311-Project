@@ -488,6 +488,7 @@ public class AgentController implements KitchenActions {
      * What {@link #markCooked} would take out of the pantry, without changing anything (F06).
      * It uses the same names as markCooked: an exact pantry name, else the one the agent matched.
      */
+    @Override
     public CookPreview previewCooked(Recipe recipe) {
         if (recipe == null) {
             throw new IllegalArgumentException("Recipe must not be null");

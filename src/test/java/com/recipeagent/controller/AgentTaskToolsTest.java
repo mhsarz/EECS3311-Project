@@ -1,10 +1,13 @@
 package com.recipeagent.controller;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.recipeagent.agent.AgentAction;
 import com.recipeagent.agent.AgentTool;
 import com.recipeagent.llm.LLMClient;
 import com.recipeagent.llm.LLMResponse;
 import com.recipeagent.model.CartItem;
+import com.recipeagent.model.Ingredient;
 import com.recipeagent.model.PantryItem;
 import com.recipeagent.model.Recipe;
 import com.recipeagent.model.StorageLocation;
@@ -162,6 +165,38 @@ class AgentTaskToolsTest {
         assertEquals("Scallion Rice", r.getTitle());
         assertEquals(4, r.getRating());
         assertTrue(r.isFavourite());
+    }
+
+    @Test
+    void cookReportsActualPantryDeductionsByItem() {
+        RoutingLLM llm = new RoutingLLM()
+                .tool("recipes", "{\"action\":\"cook\",\"recipe\":\"Chicken Rice\"}")
+                .text("Cooked.");
+        AgentController c = controller(llm);
+        c.addPantryItem(new PantryItem("chicken breast", 500, "g", StorageLocation.FRIDGE, null), false);
+        c.addPantryItem(new PantryItem("rice", 2, "kg", StorageLocation.PANTRY, null), false);
+        c.addPantryItem(new PantryItem("salt", 1, "box", StorageLocation.PANTRY, null), false);
+        c.saveRecipe(new Recipe("Chicken Rice", List.of(
+                new Ingredient("Chicken breast", 250, "g"),
+                new Ingredient("rice", 1.5, "kg"),
+                new Ingredient("rice", 1, "kg"),
+                new Ingredient("salt", 0, ""),
+                new Ingredient("black pepper", 1, "tsp")), List.of("Cook"), 20, 2));
+
+        c.chat("Mark Chicken Rice as cooked and tell me exactly what was used.");
+
+        JsonObject result = JsonParser.parseString(c.getLastChatActions().get(0).result()).getAsJsonObject();
+        assertEquals(JsonParser.parseString("""
+                [
+                  {"name":"chicken breast","unit":"g","before":500,"used":250,"after":250},
+                  {"name":"rice","unit":"kg","before":2,"used":2,"after":0}
+                ]
+                """), result.getAsJsonArray("pantry_changes"));
+        assertEquals(JsonParser.parseString("[\"black pepper\"]"), result.getAsJsonArray("not_in_pantry"));
+        assertEquals(250, qty(c, "chicken breast"));
+        assertEquals(0, qty(c, "rice"));
+        assertEquals(1, qty(c, "salt"));
+        assertEquals(1, result.get("times_cooked").getAsInt());
     }
 
     @Test

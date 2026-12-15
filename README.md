@@ -303,8 +303,9 @@ model against the runner's 120-second per-input deadline. The calculator mock ap
 only to the bundled calculator.
 
 The session reads UTF-8 JSON lines with `id`, `input`, and `otlp`. It writes one
-compact JSON reply per input to stdout and logs diagnostics to stderr. Trace export
-is currently unconfirmed. See [the Kuma runner guide](kuma-eval/READ-ME-FIRST.txt)
+compact JSON reply per input to stdout and logs diagnostics to stderr. The session
+uses each input's OTLP settings to export agent, model, and tool spans and reports
+whether export succeeded. See [the Kuma runner guide](kuma-eval/READ-ME-FIRST.txt)
 for preflight and official evaluation commands.
 
 ## Sample data and example usage

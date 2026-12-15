@@ -16,6 +16,7 @@
         <gson.version>2.11.0</gson.version>
         <junit.version>5.11.4</junit.version>
         <flatlaf.version>3.5.4</flatlaf.version>
+        <otel.version>1.68.0</otel.version>
         <main.class>com.recipeagent.Main</main.class>
     </properties>
 
@@ -35,7 +36,24 @@
             <version>${flatlaf.version}</version>
         </dependency>
 
+        <dependency>
+            <groupId>io.opentelemetry</groupId>
+            <artifactId>opentelemetry-sdk-trace</artifactId>
+            <version>${otel.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.opentelemetry</groupId>
+            <artifactId>opentelemetry-exporter-otlp</artifactId>
+            <version>${otel.version}</version>
+        </dependency>
+
         <!-- Tests -->
+        <dependency>
+            <groupId>io.opentelemetry</groupId>
+            <artifactId>opentelemetry-sdk-testing</artifactId>
+            <version>${otel.version}</version>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>

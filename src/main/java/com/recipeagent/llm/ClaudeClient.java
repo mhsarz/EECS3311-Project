@@ -5,9 +5,15 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
+import com.recipeagent.EvalTrace;
 import com.recipeagent.agent.AgentTool;
+import io.opentelemetry.api.trace.Span;
+import io.opentelemetry.api.trace.SpanKind;
+import io.opentelemetry.api.trace.StatusCode;
+import io.opentelemetry.context.Scope;
 
 import java.util.List;
+import java.util.function.Supplier;
 import java.util.regex.Pattern;
 
 /**
@@ -60,8 +66,7 @@ public class ClaudeClient implements LLMClient {
     @Override
     public LLMResponse generate(String prompt, List<AgentTool> tools) {
         JsonObject params = toParams(prompt, tools);
-        JsonObject reply = sdk.createMessage(params);
-        return toResponse(reply);
+        return request(prompt, () -> sdk.createMessage(params));
     }
 
     /**
@@ -75,8 +80,77 @@ public class ClaudeClient implements LLMClient {
             return generate(prompt, tools);
         }
         JsonObject params = toParams(prompt, tools, files);
-        JsonObject reply = sdk.createMessage(params, AnthropicApi.FILE_REQUEST_TIMEOUT);
-        return toResponse(reply);
+        return request(prompt, () -> sdk.createMessage(params, AnthropicApi.FILE_REQUEST_TIMEOUT));
+    }
+
+    private LLMResponse request(String prompt, Supplier<JsonObject> send) {
+        Span span = EvalTrace.start("chat " + model, "chat", SpanKind.CLIENT);
+        if (!span.isRecording()) {
+            return toResponse(send.get());
+        }
+        try (Scope scope = span.makeCurrent()) {
+            span.setAttribute("gen_ai.provider.name", "anthropic");
+            EvalTrace.setText(span, "gen_ai.request.model", model);
+            EvalTrace.setMessages(span, "gen_ai.input.messages", EvalTrace.message("user", prompt));
+            JsonObject reply = send.get();
+            LLMResponse response = toResponse(reply);
+            recordReply(span, reply, response);
+            span.setStatus(StatusCode.OK);
+            return response;
+        } catch (RuntimeException e) {
+            span.setStatus(StatusCode.ERROR);
+            throw e;
+        } finally {
+            span.end();
+        }
+    }
+
+    private static void recordReply(Span span, JsonObject reply, LLMResponse response) {
+        EvalTrace.setText(span, "gen_ai.response.model", stringField(reply, "model"));
+        JsonElement usage = reply.get("usage");
+        if (usage != null && usage.isJsonObject()) {
+            if (usage.getAsJsonObject().has("input_tokens")) {
+                span.setAttribute("gen_ai.usage.input_tokens", response.getInputTokens());
+            }
+            if (usage.getAsJsonObject().has("output_tokens")) {
+                span.setAttribute("gen_ai.usage.output_tokens", response.getOutputTokens());
+            }
+        }
+        JsonObject message = EvalTrace.message("assistant", response.getText().isEmpty() ? null : response.getText());
+        JsonArray calls = new JsonArray();
+        for (JsonElement element : reply.getAsJsonArray("content")) {
+            if (!element.isJsonObject()) {
+                continue;
+            }
+            JsonObject block = element.getAsJsonObject();
+            String name = stringField(block, "name");
+            if (!"tool_use".equals(stringField(block, "type")) || name == null) {
+                continue;
+            }
+            JsonObject function = new JsonObject();
+            function.addProperty("name", name);
+            function.addProperty("arguments", block.has("input") ? block.get("input").toString() : "{}");
+            JsonObject call = new JsonObject();
+            String id = stringField(block, "id");
+            if (id != null) {
+                call.addProperty("id", id);
+            }
+            call.addProperty("type", "function");
+            call.add("function", function);
+            calls.add(call);
+        }
+        if (!calls.isEmpty()) {
+            message.add("tool_calls", calls);
+        }
+        if (message.has("content") || message.has("tool_calls")) {
+            EvalTrace.setMessages(span, "gen_ai.output.messages", message);
+        }
+    }
+
+    private static String stringField(JsonObject object, String name) {
+        JsonElement value = object.get(name);
+        return value != null && value.isJsonPrimitive() && value.getAsJsonPrimitive().isString()
+                ? value.getAsString() : null;
     }
 
     /** Builds the Messages API request body. */
@@ -167,6 +241,7 @@ public class ClaudeClient implements LLMClient {
         StringBuilder text = new StringBuilder();
         String toolName = null;
         String toolArgs = null;
+        String toolCallId = null;
         for (JsonElement el : reply.getAsJsonArray("content")) {
             if (!el.isJsonObject()) {
                 continue;
@@ -181,6 +256,7 @@ public class ClaudeClient implements LLMClient {
             } else if (type.equals("tool_use") && toolName == null && block.has("name")) {
                 toolName = block.get("name").getAsString();
                 toolArgs = block.has("input") ? block.get("input").toString() : "{}";
+                toolCallId = stringField(block, "id");
             }
         }
         String stop = reply.has("stop_reason") && !reply.get("stop_reason").isJsonNull()
@@ -192,6 +268,6 @@ public class ClaudeClient implements LLMClient {
             in = usage.has("input_tokens") ? usage.get("input_tokens").getAsInt() : 0;
             out = usage.has("output_tokens") ? usage.get("output_tokens").getAsInt() : 0;
         }
-        return new LLMResponse(text.toString(), toolName, toolArgs, stop, in, out);
+        return new LLMResponse(text.toString(), toolName, toolArgs, stop, in, out, toolCallId);
     }
 }

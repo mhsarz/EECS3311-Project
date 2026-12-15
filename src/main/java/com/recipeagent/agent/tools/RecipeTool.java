@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import com.recipeagent.agent.AgentTool;
 import com.recipeagent.agent.RecipeAgent;
 import com.recipeagent.agent.ToolArgs;
+import com.recipeagent.controller.CookPreview;
 import com.recipeagent.history.RecipeHistory;
 import com.recipeagent.llm.LLMUnavailableException;
 import com.recipeagent.model.CartItem;
@@ -18,7 +19,9 @@ import com.recipeagent.model.RecipeRequest;
 import com.recipeagent.model.Substitution;
 import com.recipeagent.model.UserProfile;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -369,16 +372,45 @@ public class RecipeTool implements AgentTool {
 
     private String cook(ToolArgs a) {
         Recipe r = find(a);
+        CookPreview preview = actions.previewCooked(r);
         List<String> skipped = actions.markCooked(r);
         JsonObject o = new JsonObject();
         o.addProperty("cooked", r.getTitle());
         o.addProperty("times_cooked", r.getTimesCooked());
+        JsonArray pantryChanges = pantryChanges(preview);
+        o.add("pantry_changes", pantryChanges);
         JsonArray s = new JsonArray();
         skipped.forEach(s::add);
         o.add("not_in_pantry", s);
-        o.addProperty("note", "The ingredients were taken out of the pantry. 'undo' reverses it.");
+        o.addProperty("note", pantryChanges.isEmpty()
+                ? "No pantry quantities changed. 'undo' reverses the cook record."
+                : "The pantry quantities changed as listed. 'undo' reverses the cook.");
         o.addProperty("change", "Marked as cooked");
         return o.toString();
+    }
+
+    private static JsonArray pantryChanges(CookPreview preview) {
+        var byItem = new LinkedHashMap<String, JsonObject>();
+        for (CookPreview.Line line : preview.getUsed()) {
+            if (line.before() <= line.after()) {
+                continue;
+            }
+            JsonObject change = byItem.computeIfAbsent(line.pantryItem(), name -> {
+                JsonObject entry = new JsonObject();
+                entry.addProperty("name", name);
+                entry.addProperty("unit", line.pantryUnit());
+                entry.addProperty("before", line.before());
+                entry.addProperty("used", BigDecimal.ZERO);
+                return entry;
+            });
+            // Repeated ingredients share one row. Deduction stops when the pantry item reaches zero.
+            BigDecimal used = BigDecimal.valueOf(Math.min(line.before(), line.amount()));
+            change.addProperty("used", change.get("used").getAsBigDecimal().add(used));
+            change.addProperty("after", line.after());
+        }
+        JsonArray changes = new JsonArray();
+        byItem.values().forEach(changes::add);
+        return changes;
     }
 
     private String undo() {

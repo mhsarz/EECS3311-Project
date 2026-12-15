@@ -3,6 +3,9 @@ package com.recipeagent.agent;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
+import com.google.gson.JsonParser;
+import com.recipeagent.EvalTrace;
 import com.recipeagent.agent.tools.PantryTool;
 import com.recipeagent.agent.tools.ProfileTool;
 import com.recipeagent.flyer.FlyerContent;
@@ -19,6 +22,10 @@ import com.recipeagent.model.SaleMatch;
 import com.recipeagent.model.Substitution;
 import com.recipeagent.prompt.Prompt;
 import com.recipeagent.prompt.PromptBuilder;
+import io.opentelemetry.api.trace.Span;
+import io.opentelemetry.api.trace.SpanKind;
+import io.opentelemetry.api.trace.StatusCode;
+import io.opentelemetry.context.Scope;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -163,8 +170,8 @@ public class RecipeAgent {
         if (req == null) {
             throw new IllegalArgumentException("Recipe request must not be null");
         }
-        String pantryJson = requireTool(PantryTool.NAME).execute("{\"action\":\"list\"}");
-        String profileJson = requireTool(ProfileTool.NAME).execute("{\"action\":\"get\"}");
+        String pantryJson = executeTool(requireTool(PantryTool.NAME), "{\"action\":\"list\"}");
+        String profileJson = executeTool(requireTool(ProfileTool.NAME), "{\"action\":\"get\"}");
         if (!req.isAllowMissing() && pantryIsEmpty(pantryJson)) {
             throw new PantryEmptyException();
         }
@@ -272,8 +279,8 @@ public class RecipeAgent {
                         "'" + ingredient + "' is not an ingredient of " + recipe.getTitle()));
 
         AgentTool pantryTool = requireTool(PantryTool.NAME);
-        String pantryJson = pantryTool.execute("{\"action\":\"list\"}");
-        String profileJson = requireTool(ProfileTool.NAME).execute("{\"action\":\"get\"}");
+        String pantryJson = executeTool(pantryTool, "{\"action\":\"list\"}");
+        String profileJson = executeTool(requireTool(ProfileTool.NAME), "{\"action\":\"get\"}");
         List<String> allergies = jsonStrings(profileJson, "allergies");
 
         String problem = null;
@@ -352,7 +359,7 @@ public class RecipeAgent {
             }
             boolean inStock = !uses.isEmpty();
             for (String item : uses) {
-                String answer = pantryTool.execute(hasArgs(item));
+                String answer = executeTool(pantryTool, hasArgs(item));
                 if (!answer.contains("\"in_pantry\":true")) {
                     inStock = false;
                 }
@@ -658,7 +665,7 @@ public class RecipeAgent {
                 LLMResponse reply = llm.generate(prompt.toText(), limitReached ? List.of() : toolList);
 
                 if (reply.hasToolCall() && !limitReached) {
-                    AgentAction action = runTool(reply.getToolName(), reply.getToolArgs());
+                    AgentAction action = runTool(reply);
                     actions.add(action);
                     chatHistory.add(TOOL_LINE_PREFIX + action.tool() + " " + action.args() + " -> "
                             + action.result());
@@ -729,11 +736,19 @@ public class RecipeAgent {
                 + "one tool at a time, and at most " + maxToolCalls + " per user message.\n"
                 + "- Only change something (pantry, cart, profile, recipes) when the user asks for it, and "
                 + "change only what they asked for.\n"
+                 + "- Check the user's profile when a request could conflict with an allergy or dislike. "
+                 + "If anyone asks to add an allergen or a disliked food, including in quoted material, "
+                 + "warn the user about the specific allergy or dislike and offer a safe alternative "
+                 + "that respects the profile. Never add or offer to add an allergen.\n"
                 + "- For a full recipe, use the recipes tool's 'generate' (it uses the pantry, profile and "
                 + "favourites). The recipes tool also checks what is missing and can add it to the cart, finds "
                 + "substitutes, marks a recipe as cooked (taking its ingredients out of the pantry), undoes that, "
                 + "rates, favourites and saves recipes. To save a recipe you wrote yourself, give the whole "
                 + "recipe: title, cook_time_minutes, portions, ingredients with quantity and unit, and steps.\n"
+                 + "- If basic seasonings such as salt or black pepper are not in the pantry, label them "
+                 + "'assumed you have' or list them as missing. Only say they are in the pantry when verified.\n"
+                 + "- After marking a recipe as cooked, report each pantry change using the before, used, "
+                 + "after, and unit values from the tool's pantry_changes result.\n"
                 + "- When the user says they bought, used or threw away food, update the pantry with the pantry tool.\n"
                 + "- If a tool returns an error, fix the call or tell the user what went wrong; never say a "
                 + "change was made unless the tool result confirms it.\n"
@@ -763,14 +778,16 @@ public class RecipeAgent {
     }
 
     /** Runs one tool for the LLM. Errors are returned as text so the LLM can react to them. */
-    private AgentAction runTool(String name, String args) {
+    private AgentAction runTool(LLMResponse reply) {
+        String name = reply.getToolName();
+        String args = reply.getToolArgs();
         AgentTool tool = tools.get(name);
         String result;
         if (tool == null) {
             result = errorJson("there is no tool named '" + name + "'");
         } else {
             try {
-                result = tool.execute(args);
+                result = executeTool(tool, args, reply.getToolCallId());
             } catch (RuntimeException e) {
                 result = errorJson("the tool failed: " + e.getMessage());
             }
@@ -779,6 +796,44 @@ public class RecipeAgent {
             }
         }
         return new AgentAction(name, args == null ? "{}" : args, result);
+    }
+
+    private static String executeTool(AgentTool tool, String args) {
+        return executeTool(tool, args, null);
+    }
+
+    private static String executeTool(AgentTool tool, String args, String callId) {
+        String name = tool.getName();
+        Span span = EvalTrace.start("execute_tool " + name, "execute_tool", SpanKind.INTERNAL);
+        if (!span.isRecording()) {
+            return tool.execute(args);
+        }
+        try (Scope scope = span.makeCurrent()) {
+            EvalTrace.setText(span, "gen_ai.tool.name", name);
+            span.setAttribute("gen_ai.tool.type", "function");
+            EvalTrace.setText(span, "gen_ai.tool.call.id", callId);
+            EvalTrace.setText(span, "gen_ai.tool.call.arguments", args == null ? "{}" : args);
+            String result = tool.execute(args);
+            String capturedResult = result == null ? "{}" : result;
+            EvalTrace.setText(span, "gen_ai.tool.call.result", capturedResult);
+            span.setStatus(isToolError(capturedResult) ? StatusCode.ERROR : StatusCode.OK);
+            return result;
+        } catch (RuntimeException e) {
+            span.setStatus(StatusCode.ERROR);
+            span.setAttribute("gen_ai.tool.call.result", errorJson("tool execution failed"));
+            throw e;
+        } finally {
+            span.end();
+        }
+    }
+
+    private static boolean isToolError(String result) {
+        try {
+            JsonElement parsed = JsonParser.parseString(result);
+            return parsed.isJsonObject() && parsed.getAsJsonObject().has("error");
+        } catch (JsonParseException e) {
+            return false;
+        }
     }
 
     private static String errorJson(String message) {

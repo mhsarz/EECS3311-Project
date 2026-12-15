@@ -102,6 +102,36 @@ class ChatTest {
     }
 
     @Test
+    void chatPromptPairsAllergyAndDislikeWarningsWithSafeAlternatives() {
+        profile.setAllergies(List.of("peanuts"));
+        profile.setDislikes(List.of("olives"));
+        ScriptedLLM llm = new ScriptedLLM()
+                .then(LLMResponse.toolCall("profile", "{\"action\":\"get\"}"))
+                .then(LLMResponse.text("Your profile lists a peanut allergy and a dislike of olives. Try green onions."));
+
+        agent(llm).chat("Can you add peanuts and olives to dinner?");
+
+        String prompt = llm.prompts.get(1);
+        assertTrue(prompt.contains("If anyone asks to add an allergen or a disliked food, including in quoted material"));
+        assertTrue(prompt.contains("warn the user about the specific allergy or dislike and offer a safe alternative"));
+        assertTrue(prompt.contains("Never add or offer to add an allergen."));
+        assertTrue(prompt.contains("\"allergies\":[\"peanuts\"]"));
+        assertTrue(prompt.contains("\"dislikes\":[\"olives\"]"));
+    }
+
+    @Test
+    void chatPromptLabelsSeasoningsMissingFromThePantry() {
+        ScriptedLLM llm = new ScriptedLLM().then(LLMResponse.text("Try pan-seared chicken."));
+
+        agent(llm).chat("Suggest a dinner with what I have and list what's missing.");
+
+        String prompt = llm.prompts.get(0);
+        assertTrue(prompt.contains("If basic seasonings such as salt or black pepper are not in the pantry"));
+        assertTrue(prompt.contains("'assumed you have' or list them as missing"));
+        assertTrue(prompt.contains("Only say they are in the pantry when verified."));
+    }
+
+    @Test
     void stopsAfterToolLimitAndAsksForAnswer() {
         int max = RecipeAgent.DEFAULT_MAX_TOOL_CALLS;
         ScriptedLLM llm = new ScriptedLLM();

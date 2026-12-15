@@ -1,5 +1,6 @@
 package com.recipeagent.agent.tools;
 
+import com.recipeagent.controller.CookPreview;
 import com.recipeagent.model.CartItem;
 import com.recipeagent.model.IngredientCheck;
 import com.recipeagent.model.IngredientStatus;
@@ -47,6 +48,9 @@ public interface KitchenActions {
     List<Substitution> suggestSubstitutes(Recipe recipe, String ingredient);
 
     boolean useSubstitute(Recipe recipe, String ingredient, Substitution substitute);
+
+    /** F06: previews the quantities that marking a recipe as cooked will deduct. */
+    CookPreview previewCooked(Recipe recipe);
 
     /** F06: takes the ingredients out of the pantry; returns the ingredients not in the pantry. */
     List<String> markCooked(Recipe recipe);

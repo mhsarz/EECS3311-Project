@@ -24,6 +24,7 @@ import java.nio.file.Path;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 /** Runs one Recipe Agent session for a Kuma Case over UTF-8 JSON lines. */
 final class EvalSession {
@@ -36,11 +37,17 @@ final class EvalSession {
     static int launch(InputStream in, PrintStream out, PrintStream err) {
         AppConfig config = AppConfig.load(null, System.getenv());
         return run(in, out, err, data -> AgentController.create(
-                config.with(AppConfig.KEY_DATA_DIR, data.toString())));
+                config.with(AppConfig.KEY_DATA_DIR, data.toString())),
+                settings -> EvalTrace.fromSettings(settings, config.getApiKey().orElse("")));
     }
 
     static int run(InputStream in, PrintStream out, PrintStream err,
                    Function<Path, AgentController> createController) {
+        return run(in, out, err, createController, settings -> EvalTrace.fromSettings(settings, ""));
+    }
+
+    static int run(InputStream in, PrintStream out, PrintStream err,
+                   Function<Path, AgentController> createController, Function<JsonObject, EvalTrace> createTrace) {
         Path data = null;
         try {
             data = Files.createTempDirectory("recipe-agent-eval-");
@@ -52,12 +59,12 @@ final class EvalSession {
                 String line;
                 while ((line = requests.readLine()) != null) {
                     Request request = parseRequest(line);
-                    String answer = request.input().isBlank()
-                            ? "Please type a request." : controller.chat(request.input());
+                    Answer answer = answer(request.otlp(), createTrace, err, () -> request.input().isBlank()
+                            ? "Please type a request." : controller.chat(request.input()));
                     JsonObject reply = new JsonObject();
                     reply.addProperty("id", request.id());
-                    reply.addProperty("output", answer);
-                    reply.addProperty("telemetry_export_ok", false);
+                    reply.addProperty("output", answer.text());
+                    reply.addProperty("telemetry_export_ok", answer.exported());
                     replies.println(JSON.toJson(reply));
                     if (replies.checkError()) {
                         throw new IOException("could not write a reply to stdout");
@@ -87,6 +94,44 @@ final class EvalSession {
         return 1;
     }
 
+    private static Answer answer(JsonObject settings, Function<JsonObject, EvalTrace> createTrace,
+                                 PrintStream err, Supplier<String> answerInput) {
+        EvalTrace trace;
+        try {
+            trace = createTrace.apply(settings);
+        } catch (RuntimeException e) {
+            err.println("Evaluation trace could not start. Check the OTLP settings.");
+            return new Answer(answerInput.get(), false);
+        }
+
+        try {
+            String text = trace.invoke(answerInput);
+            boolean exported = false;
+            try {
+                exported = trace.delivered();
+            } catch (RuntimeException e) {
+                // The answer is already computed. Report delivery failure below.
+            }
+            if (!exported) {
+                err.println("Trace export incomplete; returning the actual answer.");
+            }
+            return new Answer(text, exported);
+        } finally {
+            closeTrace(trace, err);
+        }
+    }
+
+    private static void closeTrace(EvalTrace trace, PrintStream err) {
+        try {
+            if (trace.shutdown()) {
+                return;
+            }
+        } catch (RuntimeException e) {
+            // Shutdown can fail independently of the answer and export.
+        }
+        err.println("Evaluation trace did not shut down cleanly.");
+    }
+
     private static void seed(AgentController controller, PrintStream err) throws IOException {
         try (InputStream script = EvalSession.class.getResourceAsStream(SEED)) {
             if (script == null) {
@@ -106,7 +151,8 @@ final class EvalSession {
                 || !request.has("otlp") || !request.get("otlp").isJsonObject()) {
             throw new JsonParseException("Invalid evaluation input");
         }
-        return new Request(request.get("id").getAsString(), request.get("input").getAsString());
+        return new Request(request.get("id").getAsString(), request.get("input").getAsString(),
+                request.getAsJsonObject("otlp"));
     }
 
     private static boolean isString(JsonElement value) {
@@ -127,6 +173,9 @@ final class EvalSession {
         }
     }
 
-    private record Request(String id, String input) {
+    private record Request(String id, String input, JsonObject otlp) {
+    }
+
+    private record Answer(String text, boolean exported) {
     }
 }

@@ -9,6 +9,7 @@ public class LLMResponse {
     private final String text;
     private final String toolName;
     private final String toolArgs;
+    private final String toolCallId;
     private final String stopReason;
     private final int inputTokens;
     private final int outputTokens;
@@ -21,9 +22,15 @@ public class LLMResponse {
      */
     public LLMResponse(String text, String toolName, String toolArgs, String stopReason,
                        int inputTokens, int outputTokens) {
+        this(text, toolName, toolArgs, stopReason, inputTokens, outputTokens, null);
+    }
+
+    LLMResponse(String text, String toolName, String toolArgs, String stopReason,
+                int inputTokens, int outputTokens, String toolCallId) {
         this.text = text == null ? "" : text;
         this.toolName = (toolName == null || toolName.isBlank()) ? null : toolName;
         this.toolArgs = this.toolName == null ? null : (toolArgs == null ? "{}" : toolArgs);
+        this.toolCallId = this.toolName == null ? null : toolCallId;
         this.stopReason = stopReason == null ? "" : stopReason;
         this.inputTokens = Math.max(0, inputTokens);
         this.outputTokens = Math.max(0, outputTokens);
@@ -53,6 +60,10 @@ public class LLMResponse {
 
     public String getToolArgs() {
         return toolArgs;
+    }
+
+    public String getToolCallId() {
+        return toolCallId;
     }
 
     public String getStopReason() {
